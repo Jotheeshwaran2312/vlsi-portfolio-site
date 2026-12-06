@@ -34,6 +34,6 @@ app.post('/api/users',auth,admin,async(q,r)=>{const e=String(q.body.email||'').t
 app.patch('/api/users/:id',auth,admin,async(q,r)=>{const p=String(q.body.password||'');if(p.length<8)return r.status(400).json({error:'Password must be 8+ characters'});db.prepare('update users set hash=? where id=?').run(await bcrypt.hash(p,12),q.params.id);r.json({ok:1})});
 app.delete('/api/users/:id',auth,admin,(q,r)=>{if(+q.params.id===q.user.id)return r.status(400).json({error:'You cannot delete yourself'});db.prepare('delete from users where id=?').run(q.params.id);r.json({ok:1})});
 app.use(express.static(__dirname+'/public'));
-app.listen(process.env.PORT || 3000, '0.0.0.0', () => {
-    console.log('Portfolio running on port ' + (process.env.PORT || 3000));
+app.listen(PORT, '0.0.0.0', () => {
+    console.log('Portfolio running on port ' + PORT);
 });
